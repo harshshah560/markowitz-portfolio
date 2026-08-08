@@ -129,7 +129,7 @@
   </header>
 
   <div class="card">
-    <p>This project pulls 5 years of daily closes for a curated list of large-cap U.S. equities, computes annualized log-return statistics, and solves for the efficient frontier by minimizing portfolio variance at a range of target returns (with a 15% per-position cap). It then evaluates the minimum-volatility and maximum-Sharpe portfolios, and validates both with an out-of-sample holdout plus a rolling walk-forward backtest.</p>
+    <p>92 large-cap U.S. equities across consumer, tech, energy, industrials, and financials &mdash; 5 years of daily closes, annualized log returns. Portfolio variance <code>w&#8217;&Sigma;w</code> is minimized at 100 target returns (per-asset weights capped at 15%, solved with <code>scipy.optimize.minimize</code> / SLSQP) to trace the frontier below.</p>
   </div>
 
   <h2>Efficient Frontier</h2>
@@ -185,17 +185,12 @@
 
   <h2>Out-of-Sample Validation</h2>
   <div class="card">
-    <p>The max-Sharpe weights were fit on data through mid-2024 and re-evaluated on the held-out period after. A rolling walk-forward backtest (3-year training windows, 3-month test windows, stepped quarterly from 2021&ndash;2026) gives a more robust read on live performance.</p>
+    <p>Max-Sharpe weights fit through mid-2024, tested on the holdout period after. Rolling walk-forward: 3-year train / 3-month test windows, stepped quarterly, 2021&ndash;2026.</p>
     <div class="stats">
       <div class="stat"><div class="label">Holdout Sharpe</div><div class="value">1.71</div></div>
       <div class="stat"><div class="label">Holdout Volatility</div><div class="value">15.7%</div></div>
       <div class="stat"><div class="label">Rolling OOS Sharpe</div><div class="value">0.86</div></div>
     </div>
-  </div>
-
-  <h2>Method</h2>
-  <div class="card">
-    <p>Universe: 92 liquid large-caps across consumer, tech, energy, industrials, and financials. Log returns are annualized (&times;252), and portfolio variance <code>w&#8217;&Sigma;w</code> is minimized subject to <code>&sum;w = 1</code> and a target return constraint, with per-asset weights bounded to <code>[0, 0.15]</code>, using <code>scipy.optimize.minimize</code> (SLSQP) swept across 100 target returns to trace the frontier.</p>
   </div>
 
   <footer>
